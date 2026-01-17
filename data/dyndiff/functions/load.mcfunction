@@ -1,28 +1,26 @@
-# # --- Scoreboards для статистики ---
-# # Глобальная сложность
+# --- Scoreboards ---
 scoreboard objectives add dd.global_score dummy "Global Difficulty"
-# Постоянная надбавка (от смертей и особых событий)
 scoreboard objectives add dd.perm_add dummy "Permanent Difficulty"
-# Временные переменные для вычислений
 scoreboard objectives add dd.math dummy
-
-# # --- Статистика игроков ---
-# # Уровень опыта
 scoreboard objectives add dd.xp level "XP Level"
-# Отслеживание смерти для штрафов
 scoreboard objectives add dd.deaths deathCount
-# Вспомогательный скор для детекта изменения смерти
 scoreboard objectives add dd.last_deaths dummy
-# Опыт в предыдущий тик (чтобы узнать сколько потеряли)
 scoreboard objectives add dd.last_xp dummy
 
-# # --- Ресурсы (Богатство) ---
+# --- Ресурсы ---
 scoreboard objectives add dd.mined_dia mined:diamond_ore
 scoreboard objectives add dd.mined_ancient mined:ancient_debris
 scoreboard objectives add dd.crafted_netherite crafted:netherite_ingot
+# ИСПРАВЛЕНО: Правильный критерий для 1.20.1
 scoreboard objectives add dd.beacon_interact minecraft.custom:minecraft.interact_with_beacon
 
-# --- Таймер обновления ---
+# --- Таймеры и Константы ---
 scoreboard objectives add dd.timer dummy
 
-tellraw @a [{"text":"[Dynamic Difficulty]","color":"red","bold":true},{"text":" System Initialized.","color":"gray"}]
+# Создаем константы сразу, чтобы они были доступны всегда
+scoreboard players set 2 const 2
+scoreboard players set 10 const 10
+scoreboard players set 15 const 15
+scoreboard players set 100 const 100
+
+tellraw @a [{"text":"[DD] ","color":"red"},{"text":"Reloaded & Updated. Debug available via: ","color":"gray"},{"text":"/function dyndiff:debug","color":"yellow","clickEvent":{"action":"suggest_command","value":"/function dyndiff:debug"}}]
